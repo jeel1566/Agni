@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agni Architecture & Research</title>
+    <style>
+        :root {
+            --bg-dark: #0f1115;
+            --bg-panel: #1a1d24;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-primary: #f97316; /* Orange for Agni/Fire */
+            --accent-secondary: #eab308;
+            --accent-tertiary: #3b82f6;
+            --border-color: #334155;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(15, 17, 21, 1) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: white;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-primary);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-tertiary);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Architecture Diagram Styles */
+        .arch-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--bg-panel);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .arch-layer {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .layer-title {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--bg-panel);
+            padding: 0 10px;
+            font-weight: bold;
+            color: var(--accent-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .arch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .arch-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .arch-box strong {
+            display: block;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Phases */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.35rem;
+            top: 0.25rem;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            border: 4px solid var(--bg-dark);
+        }
+
+        .timeline-title {
+            font-weight: bold;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .timeline-desc {
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        ul.research-list {
+            padding-left: 1.2rem;
+            color: var(--text-muted);
+        }
+        
+        ul.research-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        ul.research-list strong {
+            color: white;
+        }
+    </style>
+    <!-- Add Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <h1>Agni</h1>
+        <p class="subtitle">A local-first, CLI-native autonomous AI coding agent in Rust, powered by Gemma 2B.</p>
+    </header>
+
+    <main>
+        <!-- RESEARCH SUMMARY -->
+        <section>
+            <h2>🧠 Research Synthesis</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🔄 Self-Aware Loops</h3>
+                    <p>Agents need a <strong>metacognitive layer (L2)</strong> above the standard ReAct loop. This layer monitors for stuck states, handles backtracking, and implements "Reflexion" (verbal self-critique) to learn from mistakes within a session.</p>
+                    <ul class="research-list">
+                        <li><strong>Stuck Detection:</strong> Action fingerprinting (hashing tool calls).</li>
+                        <li><strong>Reflexion:</strong> Writing "lessons learned" to episodic memory.</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🔧 Harness Engineering</h3>
+                    <p><strong>Agent = Model + Harness</strong>. The infrastructure surrounding the model is more important than the model itself. Fix failures structurally rather than with prompt tweaks.</p>
+                    <ul class="research-list">
+                        <li><strong>Feedforward:</strong> Constraints like `AGENTS.md`.</li>
+                        <li><strong>Feedback:</strong> Test execution, linting.</li>
+                        <li><strong>Safety:</strong> Sandboxing and human-in-the-loop gates.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💾 Karpathy Memory OS</h3>
+                    <p>Treat the LLM as a kernel. Context window = RAM, Vector DB = Disk. For small models like Gemma 2B, use <strong>"compilation over retrieval"</strong> and strict token budgeting.</p>
+                    <ul class="research-list">
+                        <li><strong>Working:</strong> Active prompt buffer.</li>
+                        <li><strong>Episodic:</strong> Session history (SQLite).</li>
+                        <li><strong>Semantic:</strong> Compiled knowledge wiki.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🔌 Tools & Connectors</h3>
+                    <p><strong>MCP (Model Context Protocol)</strong> is the universal standard for tool connections. Multi-agent systems use Orchestrator-Worker patterns. UX requires trust calibration.</p>
+                    <ul class="research-list">
+                        <li><strong>MCP:</strong> Connects to Notion, GitHub, local files.</li>
+                        <li><strong>UX:</strong> Progressive autonomy, clear error recovery.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE DIAGRAM -->
+        <section>
+            <h2>🏗️ System Architecture</h2>
+            <div class="arch-container">
+                
+                <!-- CLI / Interface -->
+                <div class="arch-layer" style="border-color: var(--accent-tertiary);">
+                    <div class="layer-title" style="color: var(--accent-tertiary);">CLI / User Interface</div>
+                    <div class="arch-box">
+                        <strong>Agni CLI (Rust / Ratatui)</strong>
+                        Progressive autonomy, trust calibration, markdown rendering
+                    </div>
+                </div>
+
+                <!-- L2: Metacognition -->
+                <div class="arch-layer" style="border-color: var(--accent-secondary);">
+                    <div class="layer-title">L2: Metacognitive Monitor</div>
+                    <div class="arch-grid">
+                        <div class="arch-box">
+                            <strong>Stuck Detection</strong>
+                            Action fingerprinting
+                        </div>
+                        <div class="arch-box">
+                            <strong>Reflexion Engine</strong>
+                            Verbal self-critique
+                        </div>
+                        <div class="arch-box">
+                            <strong>Circuit Breakers</strong>
+                            Max turns, token budgets
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L1: Cognitive -->
+                <div class="arch-layer" style="border-color: var(--accent-primary);">
+                    <div class="layer-title" style="color: var(--accent-primary);">L1: Cognitive Engine</div>
+                    <div class="arch-box" style="margin-bottom: 1rem;">
+                        <strong>ReAct Loop</strong>
+                        Think → Select Tool → Execute → Observe
+                    </div>
+                    <div class="arch-grid">
+                        <div class="arch-box">
+                            <strong>Context Assembler</strong>
+                            Token-aware prompt building
+                        </div>
+                        <div class="arch-box">
+                            <strong>Tiered Memory</strong>
+                            Working, Episodic, Semantic
+                        </div>
+                    </div>
+                </div>
+
+                <!-- L0: Environment -->
+                <div class="arch-layer" style="border-color: #10b981;">
+                    <div class="layer-title" style="color: #10b981;">L0: Environment & Tools</div>
+                    <div class="arch-grid">
+                        <div class="arch-box">
+                            <strong>Filesystem</strong>
+                            Read/Write/Patch
+                        </div>
+                        <div class="arch-box">
+                            <strong>Shell & Git</strong>
+                            Sandboxed execution
+                        </div>
+                        <div class="arch-box">
+                            <strong>MCP Clients</strong>
+                            External tools/resources
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inference -->
+                <div class="arch-layer" style="border-color: #8b5cf6;">
+                    <div class="layer-title" style="color: #8b5cf6;">Inference Layer</div>
+                    <div class="arch-box">
+                        <strong>Ollama API (localhost:11434)</strong>
+                        Gemma 2B / CodeGemma 2B
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- IMPLEMENTATION PHASES -->
+        <section>
+            <h2>🚀 Implementation Plan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 1: Foundation (Core CLI + Ollama)</div>
+                    <div class="timeline-desc">Rust project setup, Clap CLI, Ratatui interface, and Ollama streaming client.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 2: Tool System (The Hands)</div>
+                    <div class="timeline-desc">Filesystem ops, shell execution (with approval gates), git integration, and ripgrep search.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 3: Memory System (The Brain)</div>
+                    <div class="timeline-desc">SQLite for episodic memory, working buffer management, and markdown-based semantic knowledge.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 4: Metacognitive Layer (Self-Awareness)</div>
+                    <div class="timeline-desc">Stuck detection, circuit breakers, and Reflexion engine to learn from failures.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-title">Phase 5: Connectors & Extensibility</div>
+                    <div class="timeline-desc">MCP client implementation and orchestrator-worker sub-agent spawning.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
